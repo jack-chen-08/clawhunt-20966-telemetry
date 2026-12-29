@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "project": "pid 20966 三端遥测归一化 telemetry（Go 微服务·跨端适配）",
+  "scope_reviewed": {
+    "by": "no4",
+    "at": "2026-12-29",
+    "report": "evidence/review_scope_20261229.md"
+  },
+  "rights_privacy_reviewed": {
+    "by": "no4",
+    "at": "2026-12-29",
+    "report": "evidence/review_rights_20261229.md"
+  },
+  "files": [
+    {
+      "path": "03_reference/go.mod",
+      "sha256": "09f1525d2a06fe32f11fe1639fab1a1bafe577f5988afcf253332b1f7e0c63d4"
+    },
+    {
+      "path": "03_reference/cmd/api/main.go",
+      "sha256": "bdadeb10a753cb5ff1b3e0d3de92eddc43c0e02de7c4f008f80398fec0913785"
+    },
+    {
+      "path": "03_reference/internal/telemetry/http.go",
+      "sha256": "4f7138167b4b72add2a465a1f7c81778ada5f059aa7ab47446cbce3017efe1ea"
+    },
+    {
+      "path": "03_reference/internal/telemetry/normalize.go",
+      "sha256": "656ec737ce196f93ec1c4cd1eff575dc7b0a056b06d3ebf945bfa79212f5373b"
+    },
+    {
+      "path": "03_reference/internal/telemetry/store.go",
+      "sha256": "cad96d5332e11701cf8774a264213028f26d95118305f84bfb62bc8d44fcbc1e"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "C01",
+      "requirement": "环境能独立启动并稳定复现（AC2）",
+      "check": "verifier A 组：GET /healthz 200 + 初始空列表",
+      "status": "PASS",
+      "observed_result": "verifier A 组 2/2 通过",
+      "evidence": [
+        {
+          "path": "evidence/verifier_03_reference.txt",
+          "locator": "A 组断言"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "requirement": "desktop 端跨端适配正确（AC4）",
+      "check": "verifier B 组：摄氏直传、分辨率解析、网络、无电量",
+      "status": "PASS",
+      "observed_result": "verifier B 组 4/4 通过",
+      "evidence": [
+        {
+          "path": "evidence/verifier_03_reference.txt",
+          "locator": "B 组断言"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "requirement": "mobile 端跨端适配正确（AC4）",
+      "check": "verifier C 组：华氏转摄氏、电量比例转百分比、分辨率、四舍五入",
+      "status": "PASS",
+      "observed_result": "verifier C 组 4/4 通过",
+      "evidence": [
+        {
+          "path": "evidence/verifier_03_reference.txt",
+          "locator": "C 组断言"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "requirement": "embedded 端跨端适配正确（AC4）",
+      "check": "verifier D 组：开尔文转摄氏、无电量/屏幕、adc 不泄漏",
+      "status": "PASS",
+      "observed_result": "verifier D 组 3/3 通过",
+      "evidence": [
+        {
+          "path": "evidence/verifier_03_reference.txt",
+          "locator": "D 组断言"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "requirement": "存储与查询正确（AC4）",
+      "check": "verifier E 组：回读、排序完整性、404",
+      "status": "PASS",
+      "observed_result": "verifier E 组 3/3 通过",
+      "evidence": [
+        {
+          "path": "evidence/verifier_03_reference.txt",
+          "locator": "E 组断言"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "requirement": "健壮性与边界处理正确（AC4）",
+      "check": "verifier F 组：未知平台、坏分辨率、电量越界、坏 JSON",
+      "status": "PASS",
+      "observed_result": "verifier F 组 4/4 通过",
+      "evidence": [
+        {
+          "path": "evidence/verifier_03_reference.txt",
+          "locator": "F 组断言"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "requirement": "不完整实现与规避测试不通过；不同正确实现均通过（AC4）",
+      "check": "run_matrix.py 四态矩阵：starter 失败、reference/alt_1 通过、m1/m2 抓红",
+      "status": "PASS",
+      "observed_result": "MATRIX OK：02_starter 12/20 FAIL、03_reference 20/20 PASS、alt_1 20/20 PASS、m1 18/20 FAIL、m2 9/20 FAIL",
+      "evidence": [
+        {
+          "path": "evidence/mutant_matrix.txt",
+          "locator": "MATRIX OK"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "requirement": "verifier 由工程师独立设计复核，覆盖功能与回归（AC3）",
+      "check": "run_verifier.py 独立面向 HTTP 行为，20 断言覆盖 A-F 六组，含正确性与边界",
+      "status": "PASS",
+      "observed_result": "独立验收器，20 断言（A2/B4/C4/D3/E3/F4），未读取参考实现内部代码",
+      "evidence": [
+        {
+          "path": "04_verifier/rubric.md",
+          "locator": "分组与覆盖表"
+        }
+      ]
+    }
+  ]
+}

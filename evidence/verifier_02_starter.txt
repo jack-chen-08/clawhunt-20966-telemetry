@@ -1,0 +1,21 @@
+ok 1 - A01 healthz 200
+ok 2 - A02 initial list empty
+ok 3 - B01 desktop temp stays celsius
+not ok 4 - B02 desktop resolution parsed # screen 0x0
+ok 5 - B03 desktop network kept
+ok 6 - B04 desktop battery absent
+not ok 7 - C01 mobile fahrenheit to celsius # cpu_temp_c 36 (expect 20.0)
+not ok 8 - C02 mobile battery ratio to percent # battery 0
+not ok 9 - C03 mobile resolution parsed # screen 0x0
+not ok 10 - C04 mobile temp and battery rounding # cpu_temp_c 112.5
+not ok 11 - D01 embedded kelvin to celsius # cpu_temp_c 335.65
+ok 12 - D02 embedded no battery nor screen
+ok 13 - D03 embedded adc not leaked
+not ok 14 - E01 device roundtrip # roundtrip cpu_temp_c 36
+ok 15 - E02 list sorted and complete
+ok 16 - E03 unknown device 404
+ok 17 - F01 unknown platform 400
+not ok 18 - F02 malformed resolution 400 # status 201
+ok 19 - F03 battery out of range 400
+ok 20 - F04 malformed json 400
+TOTAL 12/20
